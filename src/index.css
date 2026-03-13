@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #10b981;
+  --color-brand-secondary: #0ea5e9;
+  --color-brand-accent: #6366f1;
+}
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  --primary-gradient: linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);
+  --surface-bg: #f8fafc;
+}
+
+.dark {
+  --glass-bg: rgba(15, 23, 42, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  --surface-bg: #0f172a;
+}
+
+body {
+  @apply antialiased text-slate-900 bg-[var(--surface-bg)] transition-colors duration-300;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-attachment: fixed;
+}
+
+.glass-card {
+  @apply backdrop-blur-md bg-[var(--glass-bg)] border border-[var(--glass-border)] shadow-[var(--glass-shadow)] rounded-2xl;
+}
+
+.glass-morphism {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.btn-primary {
+  @apply px-6 py-2.5 rounded-xl font-semibold text-white transition-all transform hover:scale-[1.02] active:scale-[0.98] shadow-lg hover:shadow-xl;
+  background: var(--primary-gradient);
+}
+
+.nav-link {
+  @apply px-4 py-2 rounded-xl font-medium transition-all duration-200 flex items-center gap-2;
+}
+
+.nav-link-active {
+  @apply bg-white dark:bg-slate-800 text-brand-primary shadow-sm scale-[1.05];
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 dark:bg-slate-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-300 dark:bg-slate-600;
+}
